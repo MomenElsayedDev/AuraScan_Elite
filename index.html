@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>AuraScan Elite – Medical Intelligence Hub</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+            colors: { medical: { 500: "#0ea5e9", 600: "#0284c7" } },
+          },
+        },
+      };
+    </script>
+
+    
+  </head>
+  <body
+    class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden"
+  >
+    <div
+      id="auth-view"
+      class="fixed inset-0 z-[200] bg-white dark:bg-slate-950 p-6 flex flex-col justify-center items-center"
+    >
+      <div class="w-full max-w-sm text-center">
+        <div
+          class="w-24 h-24 bg-medical-500 rounded-[32px] flex items-center justify-center mx-auto mb-8 text-white shadow-2xl rotate-3"
+        >
+          <i data-lucide="shield-check" class="w-12 h-12"></i>
+        </div>
+        <h1 class="text-4xl font-black mb-2 tracking-tighter">
+          AuraScan Elite<span class="text-medical-500">.</span>
+        </h1>
+        <p class="text-slate-400 mb-10 font-medium">
+          Your Intelligence-Powered Health Vault
+        </p>
+        <form id="login-form" class="space-y-4">
+          <input
+            type="text"
+            id="user-name"
+            placeholder="Enter your name"
+            required
+            class="w-full p-5 rounded-2xl bg-slate-100 dark:bg-slate-900 border-none outline-none focus:ring-2 focus:ring-medical-500 transition-all"
+          />
+          <button
+            type="submit"
+            class="w-full py-5 bg-medical-500 text-white font-extrabold rounded-2xl shadow-xl shadow-medical-500/20 hover:scale-[1.02] active:scale-95 transition-all"
+          >
+            Launch Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="main-app" class="hidden pb-32 min-h-screen">
+      <header
+        class="p-6 flex justify-between items-center sticky top-0 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-xl z-40"
+      >
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-medical-500 to-blue-400 flex items-center justify-center text-white font-bold text-xl shadow-lg"
+            id="user-avatar"
+          >
+            U
+          </div>
+          <div>
+            <h2 id="header-name" class="text-xl font-black tracking-tight">
+              User
+            </h2>
+            <div class="flex items-center gap-1.5">
+              <span
+                class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
+              ></span>
+              <span
+                class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter"
+                id="status-text"
+                >Health Status: Optimal</span
+              >
+            </div>
+          </div>
+        </div>
+        <button
+          onclick="toggleTheme()"
+          class="w-12 h-12 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border dark:border-slate-800 flex items-center justify-center text-slate-500"
+        >
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+      </header>
+
+      <main class="px-5 max-w-5xl mx-auto">
+        <section id="view-diagnose" class="view-section active space-y-6">
+          <div
+            class="bg-slate-900 dark:bg-medical-600 p-8 rounded-[40px] text-white shadow-2xl relative overflow-hidden group"
+          >
+            <div
+              class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all"
+            ></div>
+            <div class="relative z-10">
+              <span
+                class="px-3 py-1 bg-white/20 rounded-full text-[10px] font-black uppercase tracking-widest"
+                >Medical AI v4.0</span
+              >
+              <h3 class="text-3xl font-black mt-4 mb-2 italic">
+                How are you feeling?
+              </h3>
+              <p class="text-slate-300 text-sm mb-6">
+                Select symptoms for a deep-neural health analysis.
+              </p>
+              <div class="relative max-w-md">
+                <i
+                  data-lucide="search"
+                  class="absolute left-4 top-3.5 w-5 h-5 text-slate-400"
+                ></i>
+                <input
+                  type="text"
+                  oninput="filterSymptoms(this.value)"
+                  placeholder="Search symptoms (e.g. Fever, Headache)..."
+                  class="w-full bg-white dark:bg-slate-900/50 border-none rounded-2xl py-4 pl-12 pr-4 text-slate-900 dark:text-white placeholder:text-slate-500 focus:ring-2 focus:ring-medical-400 outline-none transition-all"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="symptoms-grid"
+            class="grid grid-cols-2 sm:grid-cols-3 gap-3 overflow-y-auto max-h-[400px] pr-1"
+          ></div>
+
+          <div class="flex gap-3">
+            <button
+              onclick="clearSelected()"
+              class="w-20 bg-slate-200 dark:bg-slate-800 rounded-2xl flex items-center justify-center text-slate-500"
+            >
+              <i data-lucide="refresh-ccw" class="w-5 h-5"></i>
+            </button>
+            <button
+              onclick="runAIEngine()"
+              class="flex-1 py-5 bg-medical-500 text-white font-black rounded-2xl shadow-lg shadow-medical-500/30 flex items-center justify-center gap-3 hover:bg-medical-600 transition-all"
+            >
+              <i data-lucide="activity" class="w-5 h-5"></i> START ANALYSIS
+              (<span id="mob-count">0</span>)
+            </button>
+          </div>
+
+          <div
+            id="analysis-result"
+            class="hidden mobile-card p-8 border-2 border-medical-500/20 shadow-2xl space-y-4 animate-fadeIn"
+          >
+            <div
+              class="flex items-center justify-between border-b dark:border-slate-800 pb-4"
+            >
+              <div>
+                <p class="text-[10px] font-black text-medical-500 uppercase">
+                  Analysis Complete
+                </p>
+                <h4 id="res-condition" class="text-2xl font-black">--</h4>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-slate-400">Confidence</div>
+                <div class="text-xl font-black text-green-500">94%</div>
+              </div>
+            </div>
+            <p
+              id="res-action"
+              class="text-slate-500 leading-relaxed text-sm"
+            ></p>
+            <div
+              class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-2xl flex items-start gap-3"
+            >
+              <i data-lucide="info" class="w-5 h-5 text-medical-500 mt-1"></i>
+              <p class="text-[11px] text-slate-400">
+                Disclaimer: This is an AI simulation. Please consult a
+                professional doctor for medical decisions.
+              </p>
+            </div>
+            <button
+              onclick="saveRecord()"
+              class="w-full py-4 bg-medical-500/10 text-medical-600 dark:text-medical-400 font-black rounded-xl border border-medical-500/20 hover:bg-medical-500 hover:text-white transition-all"
+            >
+              Save to Medical Vault
+            </button>
+          </div>
+        </section>
+
+        <section id="view-vitals" class="view-section space-y-6">
+          <div class="flex justify-between items-end">
+            <h3 class="text-3xl font-black tracking-tighter">Health Metrics</h3>
+            <span class="text-xs font-bold text-slate-400" id="current-date"
+              >Today</span
+            >
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div
+              class="mobile-card p-6 flex flex-col justify-between h-48 relative overflow-hidden group"
+            >
+              <i
+                data-lucide="droplets"
+                class="absolute -right-4 -bottom-4 w-32 h-32 text-blue-500/10 rotate-12 group-hover:scale-110 transition-transform"
+              ></i>
+              <div>
+                <p
+                  class="text-xs font-black text-slate-400 uppercase tracking-widest"
+                >
+                  Hydration
+                </p>
+                <div class="flex items-baseline gap-2 mt-2">
+                  <h4
+                    class="text-5xl font-black text-blue-500 tracking-tighter"
+                    id="w-val"
+                  >
+                    0
+                  </h4>
+                  <span class="text-slate-400 font-bold">ml</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <div class="flex gap-4 mt-4">
+                  <!-- زر إضافة الماء -->
+                  <button
+                    onclick="addWater(250)"
+                    class="flex-1 py-4 bg-blue-500 text-white rounded-3xl font-bold flex items-center justify-center gap-3 shadow-lg shadow-blue-500/30 hover:bg-blue-600 active:scale-95 transition-all"
+                  >
+                    <i data-lucide="plus-circle" class="w-6 h-6"></i>
+                    250ml
+                  </button>
+
+                  <!-- زر إعادة تعيين الماء -->
+                  <button
+                    onclick="resetWater()"
+                    class="flex-1 py-4 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-3xl flex items-center justify-center gap-3 shadow-md hover:bg-slate-300 dark:hover:bg-slate-700 active:scale-95 transition-all"
+                  >
+                    <i data-lucide="rotate-cw" class="w-6 h-6"></i>
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mobile-card p-6 space-y-4 border-t-4 border-medical-500"
+            >
+              <div class="flex justify-between items-center">
+                <p
+                  class="text-xs font-black text-slate-400 uppercase tracking-widest"
+                >
+                  Body Mass Index
+                </p>
+                <span
+                  id="bmi-badge"
+                  class="px-2 py-1 rounded-md text-[10px] font-black hidden"
+                  >NORMAL</span
+                >
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="text-[10px] font-bold text-slate-400 ml-1"
+                    >Weight (kg)</label
+                  >
+                  <input
+                    type="number"
+                    id="m-w"
+                    placeholder="70"
+                    class="w-full p-3 bg-slate-50 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-medical-500 transition-all"
+                  />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[10px] font-bold text-slate-400 ml-1"
+                    >Height (cm)</label
+                  >
+                  <input
+                    type="number"
+                    id="m-h"
+                    placeholder="175"
+                    class="w-full p-3 bg-slate-50 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-medical-500 transition-all"
+                  />
+                </div>
+              </div>
+              <button
+                onclick="calcBMIMobile()"
+                class="w-full py-3 bg-slate-900 dark:bg-slate-800 text-white rounded-xl font-black hover:bg-black transition-all"
+              >
+                Calculate & Update
+              </button>
+              <div id="bmi-display" class="hidden text-center">
+                <p class="text-3xl font-black text-medical-500" id="bmi-num">
+                  22.4
+                </p>
+                <p class="text-[10px] text-slate-400 font-bold" id="bmi-text">
+                  Healthy Weight
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-vault" class="view-section space-y-6">
+          <div class="flex justify-between items-center">
+            <h3 class="text-3xl font-black tracking-tighter">Medical Vault</h3>
+            <button
+              onclick="clearVault()"
+              class="text-xs font-bold text-red-500 bg-red-50 dark:bg-red-500/10 px-3 py-1.5 rounded-lg"
+            >
+              Clear All History
+            </button>
+          </div>
+
+          <div id="vault-list" class="grid grid-cols-1 gap-4"></div>
+
+          <div id="empty-vault" class="hidden py-20 text-center space-y-4">
+            <div
+              class="w-20 h-20 bg-slate-100 dark:bg-slate-900 rounded-full flex items-center justify-center mx-auto text-slate-300"
+            >
+              <i data-lucide="archive" class="w-10 h-10"></i>
+            </div>
+            <p class="text-slate-400 font-bold">No medical records found.</p>
+          </div>
+        </section>
+
+        <section id="view-medication" class="view-section space-y-6">
+          <div class="flex justify-between items-center">
+            <h3 class="text-3xl font-black tracking-tighter">Medication</h3>
+            <span class="text-xs font-bold text-slate-400" id="med-count"
+              >0 Medications</span
+            >
+          </div>
+
+          <div class="mobile-card p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input
+                type="text"
+                id="med-name"
+                placeholder="Medication Name"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-medical-500 transition-all"
+              />
+              <input
+                type="text"
+                id="med-dose"
+                placeholder="Dose (e.g., 500mg)"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-medical-500 transition-all"
+              />
+              <input
+                type="time"
+                id="med-time"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-900 rounded-xl outline-none focus:ring-2 focus:ring-medical-500 transition-all"
+              />
+            </div>
+
+            <button
+              id="med-save-btn"
+              class="w-full py-3 bg-medical-500 text-white rounded-2xl font-black flex items-center justify-center gap-2 hover:bg-medical-600 transition-all"
+            >
+              <i data-lucide="plus" class="w-5 h-5"></i> Add Medication
+            </button>
+          </div>
+
+          <!-- قائمة الأدوية -->
+          <div id="medication-list" class="grid grid-cols-1 gap-4"></div>
+
+          <!-- Empty state -->
+          <div id="empty-medication" class="hidden py-20 text-center space-y-4">
+            <div
+              class="w-20 h-20 bg-slate-100 dark:bg-slate-900 rounded-full flex items-center justify-center mx-auto text-slate-300"
+            >
+              <i data-lucide="pill" class="w-10 h-10"></i>
+            </div>
+            <p class="text-slate-400 font-bold">No medications added yet.</p>
+          </div>
+        </section>
+      </main>
+
+      <nav
+        class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-slate-900/90 backdrop-blur-2xl border-t border-slate-200 dark:border-slate-800 safe-area-bottom z-50"
+      >
+        <div class="flex justify-around items-center p-4">
+          <button
+            onclick="navTo('diagnose')"
+            id="nav-diagnose"
+            class="nav-item active-tab-mobile flex flex-col items-center gap-1"
+          >
+            <i data-lucide="layout-grid" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Diagnose</span>
+          </button>
+
+          <button
+            onclick="navTo('vitals')"
+            id="nav-vitals"
+            class="nav-item text-slate-400 flex flex-col items-center gap-1"
+          >
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Vitals</span>
+          </button>
+
+          <button
+            onclick="navTo('vault')"
+            id="nav-vault"
+            class="nav-item text-slate-400 flex flex-col items-center gap-1"
+          >
+            <i data-lucide="archive" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Vault</span>
+          </button>
+
+          <button
+            onclick="navTo('medication')"
+            id="nav-medication"
+            class="nav-item text-slate-400 flex flex-col items-center gap-1"
+          >
+            <i data-lucide="pill" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Medication</span>
+          </button>
+
+          <button
+            onclick="logout()"
+            class="nav-item text-red-400 flex flex-col items-center gap-1"
+          >
+            <i data-lucide="power" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Logout</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+   <script src="js/script.js"></script>
+  </body>
+</html>

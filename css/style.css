@@ -1,0 +1,150 @@
+input,
+button,
+select {
+  font-size: 16px !important;
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mobile-card {
+  background: white;
+  border-radius: 28px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.dark .mobile-card {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.view-section {
+  display: none;
+}
+.view-section.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Sidebar for Desktop */
+@media (min-width: 1024px) {
+  nav.fixed.bottom-0 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: auto;
+    width: 260px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    gap: 8px;
+    border-top: 0;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  nav .flex-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  nav button {
+    width: 100%;
+    flex-direction: row !important;
+    padding: 16px 20px !important;
+    border-radius: 16px;
+    gap: 12px;
+    justify-content: flex-start;
+  }
+  nav button span {
+    font-size: 14px !important;
+  }
+  #main-app {
+    margin-left: 260px;
+    padding: 40px;
+  }
+  .active-tab-mobile {
+    background: #0ea5e9;
+    color: white !important;
+    transform: none !important;
+    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
+  }
+  #symptoms-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .active-tab-mobile {
+    color: #0ea5e9;
+    transform: translateY(-8px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Desktop Sidebar */
+@media (min-width: 1024px) {
+  nav {
+    top: 0 !important;
+    left: 0 !important;
+    bottom: auto !important;
+    width: 260px !important;
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 40px 20px !important;
+    gap: 8px !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-top: 0 !important;
+    background: inherit !important;
+    backdrop-filter: none !important;
+  }
+
+  nav .flex {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  nav button {
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    padding: 16px 20px !important;
+    border-radius: 16px !important;
+    gap: 12px !important;
+  }
+
+  nav button span {
+    font-size: 14px !important;
+  }
+
+  #main-app {
+    margin-left: 260px !important;
+    padding: 40px !important;
+  }
+
+  .active-tab-mobile {
+    transform: none !important;
+  }
+}
