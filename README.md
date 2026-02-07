@@ -50,6 +50,7 @@ AuraScanElite/
 ├─ js/
 │  └─ script.js
 └─ assets/
-   ├─ banner.png
-   └─ dashboard.png
+│   ├─ banner.png
+│  └─ dashboard.png
+└─ README.md
 ```
